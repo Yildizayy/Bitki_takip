@@ -1,0 +1,30 @@
+# Django 4.1.13 uyumlu paketler
+Django==4.1.13
+asgiref==3.8.1
+sqlparse==0.5.0
+
+# Django REST Framework
+djangorestframework==3.14.0
+djangorestframework-simplejwt==5.3.1
+PyJWT==2.8.0
+
+# CORS
+django-cors-headers==4.3.1
+
+# API Docs - uyumlu versiyonlar
+drf-spectacular==0.28.0
+django-scalar==0.1.4
+inflection==0.5.1
+uritemplate==4.1.1
+PyYAML==6.0.1
+
+# JSON Schema
+jsonschema==4.22.0
+attrs==23.2.0
+
+# ML Paketleri
+numpy>=2.1.0
+scipy>=1.14.0
+scikit-learn>=1.5.0
+joblib==1.4.2
+threadpoolctl==3.5.0

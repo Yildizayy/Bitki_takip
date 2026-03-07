@@ -1,0 +1,51 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Iris Sınıflandırma Sistemi{% endblock %}</title>
+    {% block extra_css %}{% endblock %}
+    <link rel="stylesheet" href="{% static 'css/base.css' %}">
+    {% block page_css %}{% endblock %}
+</head>
+<body>
+    <div class="container">
+        <!-- Başlık Bölümü -->
+        <div class="header">
+            <h1>Iris Türü Sınıflandırma Sistemi</h1>
+            <p>{% block header_text %}Makine Öğrenmesi Tabanlı Bitki Tanımlama{% endblock %}</p>
+        </div>
+
+        <!-- Navigasyon -->
+        <div class="navigation">
+            <ul>
+                <li><a href="{% url 'index' %}">Ana Sayfa</a></li>
+                <li><a href="{% url 'iris_ekle' %}">Yeni Iris Ekle</a></li>
+                <li><a href="{% url 'iris_listele' %}">Iris Listele</a></li>
+                <li><a href="{% url 'iris_csv' %}">CSV İşlemleri</a></li>
+                <li><a href="{% url 'location_ekle' %}">Yeni Lokasyon</a></li>
+                <li><a href="{% url 'location_listele' %}">Lokasyon Listele</a></li>
+                <li><a href="{% url 'tahmin_web' %}">ML Tahmini</a></li>
+                {% if user.is_authenticated %}
+                <li><a href="{% url 'logout' %}" id="logout-btn">Çıkış</a></li>
+                {% else %}
+                <li><a href="{% url 'login' %}">Giriş</a></li>
+                {% endif %}
+            </ul>
+        </div>
+
+        {% if messages %}
+        {% for message in messages %}
+        <div class="message {% if message.tags %}{{ message.tags }}{% endif %}">
+            {{ message }}
+        </div>
+        {% endfor %}
+        {% endif %}
+        
+        {% block content %}{% endblock %}
+    </div>
+
+    {% block extra_js %}{% endblock %}
+</body>
+</html>
